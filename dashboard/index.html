@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAHIE Health Insurance Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header id="dashboard-header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="logo-icon" style="background: var(--gradient-primary); border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: white;">
+                    <i data-lucide="bar-chart-2"></i>
+                </div>
+                <div class="header-text">
+                    <h1>SAHIE Health Insurance Dashboard</h1>
+                    <p>Small Area Health Insurance Estimates • 2018-2022</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="theme-toggle" class="theme-btn"><i data-lucide="moon"></i></button>
+                <div class="year-selector">
+                    <span class="year-label">YEAR</span>
+                    <div class="year-buttons">
+                        <button class="year-btn" data-year="2018">2018</button>
+                        <button class="year-btn" data-year="2019">2019</button>
+                        <button class="year-btn active" data-year="2020">2020</button>
+                        <button class="year-btn" data-year="2021">2021</button>
+                        <button class="year-btn" data-year="2022">2022</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="dashboard-main">
+        <section class="kpi-section">
+            <div class="kpi-card">
+                <div class="kpi-icon"><i data-lucide="users"></i></div>
+                <div class="kpi-body">
+                    <span class="kpi-label">Population (Under 65)</span>
+                    <span class="kpi-value" id="kpi-pop-value">-</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon"><i data-lucide="user-x"></i></div>
+                <div class="kpi-body">
+                    <span class="kpi-label">Total Uninsured</span>
+                    <span class="kpi-value" id="kpi-uninsured-value">-</span>
+                </div>
+            </div>
+            <div class="kpi-card accent">
+                <div class="kpi-icon"><i data-lucide="pie-chart"></i></div>
+                <div class="kpi-body">
+                    <span class="kpi-label">National Uninsured Rate</span>
+                    <span class="kpi-value" id="kpi-rate-value">-</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon"><i data-lucide="trending-up"></i></div>
+                <div class="kpi-body">
+                    <span class="kpi-label">Highest State</span>
+                    <span class="kpi-value" id="kpi-highest-value">-</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon"><i data-lucide="trending-down"></i></div>
+                <div class="kpi-body">
+                    <span class="kpi-label">Lowest State</span>
+                    <span class="kpi-value" id="kpi-lowest-value">-</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-geographic" class="dashboard-section">
+            <div class="section-title">
+                <div class="section-icon"><i data-lucide="map"></i></div>
+                <h2>Geographic Disparity in Health Insurance Coverage</h2>
+            </div>
+            <div class="chart-row wide">
+                <div class="chart-card">
+                    <div class="chart-title">Uninsured Rate by State</div>
+                    <div id="map-container"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">National Trend (2018-2022)</div>
+                    <div id="trends-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-covid" class="dashboard-section">
+            <div class="section-title">
+                <div class="section-icon"><i data-lucide="activity"></i></div>
+                <h2>COVID-19 Impact on Coverage</h2>
+            </div>
+            <div class="chart-row">
+                <div class="chart-card">
+                    <div class="chart-title">Pandemic Shift (Pre vs During vs Recovery)</div>
+                    <div id="covid-container"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">State-Level Inequality Gap</div>
+                    <div id="inequality-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-demographics" class="dashboard-section">
+            <div class="section-title">
+                <div class="section-icon"><i data-lucide="pie-chart"></i></div>
+                <h2>Demographic Equity</h2>
+            </div>
+            <div class="chart-row">
+                <div class="chart-card">
+                    <div class="chart-title">By Race/Ethnicity</div>
+                    <div id="race-container"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">By Income Level</div>
+                    <div id="income-container"></div>
+                </div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-card">
+                    <div class="chart-title">By Age Group</div>
+                    <div id="age-container"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">By Sex</div>
+                    <div id="sex-container"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="tooltip" class="tooltip"></div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="charts/tooltip.js"></script>
+    <script src="charts/choropleth.js"></script>
+    <script src="charts/trends.js"></script>
+    <script src="charts/demographics.js"></script>
+    <script src="charts/inequality.js"></script>
+    <script src="charts/covid_impact.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
